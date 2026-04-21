@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 244 246 248;
+  --bg-card: 255 255 255;
+  --text: 12 18 31;
+  --muted: 92 107 132;
+  --ring: 216 223 234;
+}
+
+.dark {
+  --bg: 5 9 16;
+  --bg-card: 15 22 34;
+  --text: 231 237 245;
+  --muted: 139 158 186;
+  --ring: 48 62 84;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  color: rgb(var(--text));
+  background:
+    radial-gradient(circle at 15% 10%, rgba(14, 165, 233, 0.18), transparent 30%),
+    radial-gradient(circle at 85% 18%, rgba(34, 197, 94, 0.14), transparent 25%),
+    radial-gradient(circle at 50% 85%, rgba(59, 130, 246, 0.1), transparent 30%),
+    rgb(var(--bg));
+}
+
+.surface {
+  @apply border rounded-2xl backdrop-blur-sm;
+  border-color: rgb(var(--ring));
+  background-color: rgb(var(--bg-card) / 0.9);
+}
+
+.muted {
+  color: rgb(var(--muted));
+}

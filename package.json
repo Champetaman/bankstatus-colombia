@@ -1,0 +1,40 @@
+{
+  "name": "bankstatus-colombia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production-ready status monitoring platform for Colombian financial services.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace @bankstatus/backend\" \"npm run dev --workspace @bankstatus/worker\" \"npm run dev --workspace @bankstatus/frontend\"",
+    "build": "npm run db:generate && npm run build --workspace @bankstatus/types && npm run build --workspace @bankstatus/config && npm run build --workspace @bankstatus/ui && npm run build --workspace @bankstatus/backend && npm run build --workspace @bankstatus/worker && npm run build --workspace @bankstatus/frontend",
+    "lint": "npm run lint --workspaces --if-present",
+    "format": "prettier --write .",
+    "prepare": "husky",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:push": "prisma db push",
+    "db:seed": "npm run seed:services --workspace @bankstatus/backend"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,json,md,css}": [
+      "prettier --write"
+    ]
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.21.0",
+    "@types/node": "^22.13.0",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.21.0",
+    "eslint-config-next": "^15.2.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.4.3",
+    "prettier": "^3.8.1",
+    "prisma": "^6.5.0",
+    "typescript-eslint": "^8.56.1",
+    "typescript": "^5.9.3"
+  }
+}
